@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studentDep
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: student
+  template:
+    metadata:
+      name: podStudent
+      labels:
+        app: student
+    spec:
+      containers:
+        - name: student-container
+          image: mu0stafa/student:latest
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "1"

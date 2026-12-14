@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #1e40af;
+            text-align: center;
+        }
+
+        .stats {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e40af;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <div class="stats">
+        <h2>Total Students: <span id="count">3</span></h2>
+    </div>
+
+    <h2>Add New Student</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="grade" placeholder="Grade">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h2>Students List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+
+        <tbody id="students">
+            <tr>
+                <td>1</td>
+                <td>Ahmed</td>
+                <td>90</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Omar</td>
+                <td>85</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Ali</td>
+                <td>95</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+    let count = 3;
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let grade = document.getElementById("grade").value;
+
+        if (name === "" || grade === "") {
+            alert("Please enter all information");
+            return;
+        }
+
+        count++;
+
+        let table = document.getElementById("students");
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${count}</td>
+            <td></td>
+            <td></td>
+        `;
+
+        row.cells[1].textContent = name;
+        row.cells[2].textContent = grade;
+
+        document.getElementById("count").textContent = count;
+
+        document.getElementById("name").value = "";
+        document.getElementById("grade").value = "";
+    }
+</script>
+
+</body>
+</html>
